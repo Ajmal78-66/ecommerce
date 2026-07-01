@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import API from '../utils/api';
 import './Checkout.css';
 
 export default function Checkout() {
@@ -32,24 +33,18 @@ export default function Checkout() {
     setError('');
 
     try {
-      const res = await authFetch('/api/orders', {
-        method: 'POST',
-        body: JSON.stringify({
-          address,
-          items: items.map((i) => ({
-            productId: i.productId,
-            quantity: i.quantity,
-          })),
-        }),
+      const { data } = await API.post('/orders', {
+        address,
+        items: items.map((i) => ({
+          productId: i.productId,
+          quantity: i.quantity,
+        })),
       });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Order failed');
 
       setOrderId(data._id);
       clearCart();
     } catch (err) {
-      setError(err.message);
+      setError(err.response?.data?.message || err.message || 'Order failed');
     } finally {
       setLoading(false);
     }

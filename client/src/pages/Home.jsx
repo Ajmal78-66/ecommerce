@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import ProductCard from '../components/ProductCard';
+import API from '../utils/api';
 import './Home.css';
 
 const CATEGORIES = ['all', 'clothing', 'accessories', 'footwear'];
@@ -17,13 +18,9 @@ export default function Home() {
     if (category !== 'all') params.set('category', category);
     if (search) params.set('search', search);
 
-    fetch(`/api/products?${params}`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load products');
-        return res.json();
-      })
-      .then(setProducts)
-      .catch((err) => setError(err.message))
+    API.get('/products', { params: Object.fromEntries(params.entries()) })
+      .then(({ data }) => setProducts(data))
+      .catch((err) => setError(err.response?.data?.message || err.message || 'Failed to load products'))
       .finally(() => setLoading(false));
   }, [category, search]);
 

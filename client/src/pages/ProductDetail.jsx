@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import API from '../utils/api';
 import './ProductDetail.css';
 
 export default function ProductDetail() {
@@ -14,13 +15,9 @@ export default function ProductDetail() {
 
   useEffect(() => {
     setLoading(true);
-    fetch(`/api/products/${id}`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Product not found');
-        return res.json();
-      })
-      .then(setProduct)
-      .catch((err) => setError(err.message))
+    API.get(`/products/${id}`)
+      .then(({ data }) => setProduct(data))
+      .catch((err) => setError(err.response?.data?.message || err.message || 'Product not found'))
       .finally(() => setLoading(false));
   }, [id]);
 

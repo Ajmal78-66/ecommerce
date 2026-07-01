@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import API from '../utils/api';
 import './Orders.css';
 
 export default function Orders() {
@@ -10,13 +11,9 @@ export default function Orders() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    authFetch('/api/orders/my')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to load orders');
-        return res.json();
-      })
-      .then(setOrders)
-      .catch((err) => setError(err.message))
+    authFetch('/orders/my')
+      .then(({ data }) => setOrders(data))
+      .catch((err) => setError(err.response?.data?.message || err.message || 'Failed to load orders'))
       .finally(() => setLoading(false));
   }, [authFetch]);
 

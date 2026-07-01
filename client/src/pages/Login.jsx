@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import API from '../utils/api';
 import './Login.css';
 
 export default function Login() {
@@ -22,25 +23,17 @@ export default function Login() {
     setError('');
     setLoading(true);
 
-    const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
     const body = isRegister
       ? form
       : { email: form.email, password: form.password };
 
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Something went wrong');
+      const { data } = await API.post(isRegister ? '/auth/register' : '/auth/login', body);
 
       login(data.token, data.user);
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err.message);
+      setError(err.response?.data?.message || err.message || 'Something went wrong');
     } finally {
       setLoading(false);
     }

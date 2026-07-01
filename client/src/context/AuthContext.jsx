@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import API from '../utils/api';
 
 const AuthContext = createContext();
 
@@ -13,14 +14,8 @@ export function AuthProvider({ children }) {
       return;
     }
 
-    fetch('/api/auth/me', {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error('Session expired');
-        return res.json();
-      })
-      .then((data) => setUser(data.user))
+    API.get('/auth/me')
+      .then(({ data }) => setUser(data.user))
       .catch(() => {
         localStorage.removeItem('token');
         setToken(null);
@@ -41,19 +36,29 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  const authFetch = useCallback(
-    (url, options = {}) => {
-      return fetch(url, {
-        ...options,
-        headers: {
-          ...options.headers,
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-      });
-    },
-    [token]
-  );
+  const authFetch = useCallback((url, options = {}) => {
+    const { method = 'get', body, headers, ...rest } = options;
+    const requestMethod = method.toLowerCase();
+
+    switch (requestMethod) {
+      case 'get':
+        return API.get(url, { ...rest, headers });
+      case 'post':
+        return API.post(url, typeof body === 'string' ? JSON.parse(body) : body, {
+          ...rest,
+          headers,
+        });
+      case 'put':
+        return API.put(url, typeof body === 'string' ? JSON.parse(body) : body, {
+          ...rest,
+          headers,
+        });
+      case 'delete':
+        return API.delete(url, { ...rest, headers });
+      default:
+        return API.get(url, { ...rest, headers });
+    }
+  }, []);
 
   return (
     <AuthContext.Provider
