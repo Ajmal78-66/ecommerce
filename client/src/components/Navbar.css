@@ -1,0 +1,64 @@
+.navbar {
+  border-bottom: 1px solid #e0e0e0;
+  background: #fff;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.logo {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  color: #444;
+}
+
+.nav-links a:hover {
+  color: #1a1a1a;
+}
+
+.cart-link {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -14px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 0.65rem;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.nav-logout:hover {
+  color: #1a1a1a;
+}
+
+.nav-user {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.nav-logout {
+  font-size: 0.875rem;
+  color: #444;
+  text-decoration: underline;
+}

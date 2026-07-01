@@ -1,0 +1,75 @@
+.auth-box {
+  max-width: 380px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+}
+
+.auth-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.auth-form label {
+  display: block;
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.auth-form input {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #999;
+}
+
+.auth-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.auth-toggle {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 1.25rem;
+}
+
+.auth-toggle button {
+  color: #1a1a1a;
+  text-decoration: underline;
+  font-size: 0.8rem;
+}
+
+.auth-back {
+  display: block;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 1.5rem;
+}
+
+.auth-back:hover {
+  color: #1a1a1a;
+}
+
+.error-msg {
+  color: #666;
+}
